@@ -1,0 +1,425 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ─────────────────────────────────────────
+   Tokens — extraídos del logo FIFA WC 2026
+   ───────────────────────────────────────── */
+:root {
+  --rojo:        #e8192c;   /* rojo central del logo */
+  --purpura:     #5b2d8e;   /* bloque izquierdo */
+  --verde-lima:  #a8d900;   /* bloque derecho */
+  --verde-oscuro:#1a7a3c;   /* base del trofeo */
+  --blanco:      #ffffff;
+  --negro:       #111111;
+  --dorado:      #c8a84b;   /* trofeo */
+  --dorado-claro:#f0d080;
+
+  --radio-sm: 10px;
+  --radio-md: 16px;
+  --radio-lg: 24px;
+  --radio-xl: 32px;
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ─── Body — imagen de fondo oficial ─── */
+body {
+  margin: 0;
+  font-family: "Figtree", "Inter", Arial, sans-serif;
+  min-height: 100vh;
+  color: var(--blanco);
+
+  background:
+    /* overlay oscuro para legibilidad */
+    linear-gradient(
+      160deg,
+      rgba(91,  45, 142, 0.72) 0%,
+      rgba(20,  10,  30, 0.82) 35%,
+      rgba(10,  10,  10, 0.88) 65%,
+      rgba(30,  80,  10, 0.72) 100%
+    ),
+    url("wc2026_bg.png") center center / cover no-repeat fixed;
+}
+
+/* ─── Contenedor ─── */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 40px 44px;
+  border-radius: var(--radio-xl);
+  background: rgba(10, 5, 20, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(168, 217, 0, 0.1),
+    0 12px 80px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* ─── H1 — tipografía bold redondeada estilo FIFA 2026 ─── */
+h1 {
+  font-family: "Figtree", sans-serif;
+  font-weight: 900;
+  text-align: center;
+  font-size: clamp(40px, 7vw, 76px);
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+  line-height: 1;
+  color: var(--blanco);
+  text-shadow:
+    0 0 40px rgba(232, 25, 44,  0.5),
+    0 0 80px rgba(168, 217, 0, 0.2);
+}
+
+h1::after {
+  content: " 🏆";
+}
+
+/* ─── H2 subtítulo ─── */
+h2 {
+  font-family: "Figtree", sans-serif;
+  font-weight: 700;
+  text-align: center;
+  font-size: clamp(13px, 2.2vw, 18px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--verde-lima);
+  margin: 0 0 6px;
+}
+
+/* línea tricolor bajo subtítulo */
+h2::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin: 14px auto 32px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--purpura),
+    var(--rojo),
+    var(--verde-lima)
+  );
+}
+
+/* ─── Formulario ─── */
+.form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ─── Inputs ─── */
+input {
+  padding: 13px 18px;
+  border-radius: var(--radio-sm);
+  border: 2px solid rgba(168, 217, 0, 0.35);
+  font-family: "Figtree", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--negro);
+  min-width: 180px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--verde-lima);
+  box-shadow: 0 0 0 3px rgba(168, 217, 0, 0.25);
+}
+
+input::placeholder { color: #888; }
+
+/* ─── Botones ─── */
+button {
+  padding: 13px 28px;
+  border: none;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  font-family: "Figtree", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--rojo) 0%, #b5101f 100%);
+  color: var(--blanco);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(232, 25, 44, 0.45);
+  filter: brightness(1.08);
+}
+button:hover::before { opacity: 1; }
+button:active        { transform: translateY(0); }
+
+button.btn-lima {
+  background: linear-gradient(135deg, var(--verde-lima), #7aaa00);
+  color: var(--negro);
+}
+button.btn-lima:hover {
+  box-shadow: 0 8px 28px rgba(168, 217, 0, 0.45);
+}
+
+/* ─── Tabla ─── */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+thead {
+  background: linear-gradient(
+    105deg,
+    var(--purpura) 0%,
+    var(--rojo)    55%,
+    #c01020        100%
+  );
+}
+
+th {
+  padding: 16px 18px;
+  font-family: "Figtree", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  text-align: center;
+  border-bottom: 3px solid rgba(168, 217, 0, 0.5);
+}
+
+th:first-child {
+  text-align: left;
+  padding-left: 22px;
+}
+
+td {
+  padding: 14px 18px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.88);
+  transition: background 0.15s;
+}
+
+td:first-child {
+  text-align: left;
+  padding-left: 22px;
+  font-weight: 700;
+}
+
+tbody tr { transition: background 0.18s; }
+tbody tr:hover { background: rgba(168, 217, 0, 0.07); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* Input en celda */
+td input {
+  width: 80px;
+  min-width: unset;
+  text-align: center;
+  padding: 8px 6px;
+  font-size: 14px;
+}
+
+/* ─── PODIO — medalla grande en columna ─── */
+
+/* Fila 1 — ORO */
+tbody tr:nth-child(1) {
+  background: rgba(200, 168, 75, 0.14);
+}
+tbody tr:nth-child(1) td:first-child {
+  position: relative;
+  padding-left: 64px;
+}
+tbody tr:nth-child(1) td:first-child::before {
+  content: "🥇";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Fila 2 — PLATA */
+tbody tr:nth-child(2) {
+  background: rgba(192, 192, 192, 0.1);
+}
+tbody tr:nth-child(2) td:first-child {
+  position: relative;
+  padding-left: 64px;
+}
+tbody tr:nth-child(2) td:first-child::before {
+  content: "🥈";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Fila 3 — BRONCE */
+tbody tr:nth-child(3) {
+  background: rgba(205, 127, 50, 0.1);
+}
+tbody tr:nth-child(3) td:first-child {
+  position: relative;
+  padding-left: 64px;
+}
+tbody tr:nth-child(3) td:first-child::before {
+  content: "🥉";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* ─── Badge puntaje ─── */
+.puntaje {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  background: rgba(168, 217, 0, 0.15);
+  color: var(--verde-lima);
+  border: 1px solid rgba(168, 217, 0, 0.35);
+}
+
+/* ─── Título de sección ─── */
+.seccion-titulo {
+  font-family: "Figtree", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  border-left: 5px solid var(--rojo);
+  padding-left: 14px;
+  margin: 36px 0 18px;
+}
+
+/* ─── Card de partido ─── */
+.partido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radio-md);
+  padding: 18px 24px;
+  margin-bottom: 10px;
+  gap: 16px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.partido:hover {
+  background: rgba(91, 45, 142, 0.15);
+  border-color: rgba(168, 217, 0, 0.25);
+}
+
+.partido .equipo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 140px;
+}
+
+.partido .equipo-local  { justify-content: flex-end; text-align: right; }
+
+.partido .marcador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.partido .marcador input {
+  width: 64px;
+  min-width: unset;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 8px 6px;
+  border-radius: 8px;
+}
+
+.partido .vs {
+  font-family: "Figtree", sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .container {
+    margin: 10px;
+    padding: 20px 16px;
+    border-radius: var(--radio-lg);
+  }
+
+  h1 { font-size: 40px; }
+
+  .form { flex-direction: column; align-items: stretch; }
+  input, button { width: 100%; min-width: unset; }
+
+  table  { font-size: 13px; }
+  th, td { padding: 11px 10px; }
+
+  tbody tr:nth-child(1) td:first-child,
+  tbody tr:nth-child(2) td:first-child,
+  tbody tr:nth-child(3) td:first-child {
+    padding-left: 52px;
+  }
+  tbody tr:nth-child(1) td:first-child::before,
+  tbody tr:nth-child(2) td:first-child::before,
+  tbody tr:nth-child(3) td:first-child::before {
+    font-size: 24px;
+    left: 10px;
+  }
+
+  td input { width: 66px; font-size: 13px; }
+
+  .partido {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+    gap: 12px;
+  }
+  .partido .equipo,
+  .partido .equipo-local { justify-content: center; text-align: center; min-width: unset; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
